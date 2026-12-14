@@ -3,388 +3,343 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Rextor Security — compiling…</title>
-<meta name="description" content="Rextor Security — the firm behind Rextor Audit. Something is being built here. Stay tuned.">
-<meta property="og:title" content="Rextor Security — compiling…">
-<meta property="og:description" content="The firm behind Rextor Audit. Under active development.">
+<title>Rextor Security — The firm behind Rextor Audit</title>
+<meta name="description" content="Rextor Security is the firm behind Rextor Audit. Visit Rextor Audit or find our security disclosure contact while our full site is in development.">
+<link rel="canonical" href="https://rextorsecurity.com/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
-<meta name="theme-color" content="#050807">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#080e0b">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://rextorsecurity.com/">
-<meta property="og:title" content="Rextor Security — compiling…">
-<meta property="og:description" content="The firm behind Rextor Audit. This surface is being forged by REXTOR. Whitehat ops only.">
+<meta property="og:title" content="Rextor Security — The firm behind Rextor Audit">
+<meta property="og:description" content="The firm behind Rextor Audit. Our full site is in development.">
 <meta property="og:image" content="https://rextorsecurity.com/og-card.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="REXTOR terminal wordmark — REXTORSECURITY.COM under active development, forged by REXTOR">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Rextor Security — compiling…">
-<meta name="twitter:description" content="The firm behind Rextor Audit. This surface is being forged by REXTOR. Whitehat ops only.">
+<meta name="twitter:title" content="Rextor Security — The firm behind Rextor Audit">
+<meta name="twitter:description" content="The firm behind Rextor Audit. Our full site is in development.">
 <meta name="twitter:image" content="https://rextorsecurity.com/og-card.png">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' fill='%23050807'/><text x='2' y='12' font-size='11' fill='%2300ff41' font-family='monospace'>&gt;_</text></svg>">
 <style>
   :root {
-    --bg: #050807;
-    --bg-rgb: 5, 8, 7;
-    --fg: #00ff41;
-    --fg-dim: #0e7a2f;
-    --fg-faint: #0a3d1c;
-    --amber: #ffb000;
-    --red: #ff2a2a;
-    --panel: rgba(var(--glow-rgb), 0.04);
-    --border: rgba(var(--glow-rgb), 0.25);
-    --glow-rgb: 0, 255, 65;
+    color-scheme: dark;
+    --bg: #080e0b;
+    --foreground: #edf6ef;
+    --muted: #a3b4a9;
+    --accent: #64f69d;
+    --amber: #f4c775;
+    --panel: color-mix(in srgb, var(--accent) 4%, var(--bg));
+    --line: color-mix(in srgb, var(--muted) 23%, var(--bg));
+    --mono: "JetBrains Mono", ui-monospace, monospace;
+    --sans: "Space Grotesk", system-ui, sans-serif;
   }
   /* Omarchy community themes: Gruvbox Material, Tokyo Night OLED, Dracula */
   html[data-theme="gruvbox"] {
-    --bg: #282828; --bg-rgb: 40, 40, 40;
-    --fg: #d4be98; --fg-dim: #a89984; --fg-faint: #665c54;
-    --amber: #d8a657; --red: #ea6962; --glow-rgb: 169, 182, 101;
+    --bg: #1e1e1c; --foreground: #f4e6cb; --muted: #bdb2a0;
+    --accent: #b9c578; --amber: #e7b46a;
   }
   html[data-theme="tokyo-night"] {
-    --bg: #16161e; --bg-rgb: 22, 22, 30;
-    --fg: #c0caf5; --fg-dim: #565f89; --fg-faint: #292e42;
-    --amber: #e0af68; --red: #f7768e; --glow-rgb: 122, 162, 247;
+    --bg: #14141d; --foreground: #e3e8ff; --muted: #a7afce;
+    --accent: #9ab9fd; --amber: #eac185;
   }
   html[data-theme="dracula"] {
-    --bg: #282a36; --bg-rgb: 40, 42, 54;
-    --fg: #f8f8f2; --fg-dim: #6272a4; --fg-faint: #44475a;
-    --amber: #ffb86c; --red: #ff5555; --glow-rgb: 189, 147, 249;
+    --bg: #20212c; --foreground: #f8f8f2; --muted: #bcbdd2;
+    --accent: #cfa9ff; --amber: #ffbf87;
   }
-  ::selection { background: rgba(var(--glow-rgb), 0.3); }
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-  html, body { height: 100%; }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { background: var(--bg); }
   body {
-    background: var(--bg);
-    color: var(--fg);
-    font-family: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
-    overflow-x: hidden;
+    display: flex;
+    flex-direction: column;
     min-height: 100vh;
+    margin: 0;
+    color: var(--foreground);
+    font: 400 1rem/1.5 var(--sans);
+  }
+  h1, h2, p, pre, figure, blockquote, dl, dd { margin: 0; }
+  a { color: inherit; text-underline-offset: .25em; }
+  button { font: inherit; }
+  ::selection { color: var(--bg); background: var(--accent); }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 5px; }
+  .shell { width: min(100% - 2.5rem, 72rem); margin-inline: auto; }
+  .mono { font: 500 .875rem/1.45 var(--mono); }
+  .label { letter-spacing: .09em; text-transform: uppercase; }
+  .icon { flex: none; width: 1rem; height: 1rem; }
+
+  .masthead {
     display: flex;
-    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    gap: .75rem;
+    min-height: 5rem;
+    border-bottom: 1px solid var(--line);
   }
-  /* CRT scanlines + vignette */
-  body::before {
-    content: "";
-    position: fixed; inset: 0;
-    pointer-events: none;
-    z-index: 3;
-    background: repeating-linear-gradient(
-      to bottom,
-      transparent 0px, transparent 2px,
-      rgba(0, 0, 0, 0.18) 3px, rgba(0, 0, 0, 0.18) 4px
-    );
-  }
-  body::after {
-    content: "";
-    position: fixed; inset: 0;
-    pointer-events: none;
-    z-index: 3;
-    background: radial-gradient(ellipse at center, transparent 55%, rgba(0, 0, 0, 0.55) 100%);
-  }
-  #rain {
-    position: fixed; inset: 0;
-    z-index: 0;
-    opacity: 0.16;
-    pointer-events: none;
-  }
-  .wrap {
-    position: relative;
-    z-index: 2;
-    flex: 1;
-    display: flex;
-    flex-direction: column;
+  .brand { display: inline-flex; align-items: center; gap: .65rem; font-weight: 700; }
+  .brand-mark {
+    display: grid;
     align-items: center;
     justify-content: center;
-    padding: 2rem 1.25rem;
-    gap: 1.6rem;
-    max-width: 980px;
-    margin: 0 auto;
-    width: 100%;
+    width: 2.125rem;
+    height: 2.125rem;
+    border: 1px solid var(--line);
+    border-radius: .25rem;
+    background: var(--panel);
+    color: var(--accent);
   }
-  pre.ascii {
-    font-size: clamp(7px, 1.55vw, 15px);
-    line-height: 1.05;
-    color: var(--fg);
-    text-shadow: 0 0 8px rgba(var(--glow-rgb), 0.45);
-    user-select: none;
-    white-space: pre;
-    overflow-x: auto;
-    max-width: 100%;
-  }
-  .glitch { position: relative; display: inline-block; }
-  .glitch::before, .glitch::after {
-    content: attr(data-text);
-    position: absolute; inset: 0;
-    overflow: hidden;
-    opacity: 0;
-  }
-  .glitch::before { color: var(--amber); z-index: -1; }
-  .glitch::after { color: var(--red); z-index: -2; }
-  .glitch.on::before { opacity: 0.85; transform: translate(2px, -1px); clip-path: inset(0 0 55% 0); }
-  .glitch.on::after  { opacity: 0.85; transform: translate(-2px, 1px); clip-path: inset(55% 0 0 0); }
-
-  #boot {
-    width: min(640px, 100%);
-    font-size: clamp(11px, 1.6vw, 13.5px);
-    line-height: 1.75;
-    color: var(--fg-dim);
-    min-height: 8.75em; /* reserves 5 lines — no layout shift while typing */
-    text-align: left;
-  }
-  #boot .ok { color: var(--fg); }
-  #boot .warn { color: var(--amber); }
-  .cursor {
-    display: inline-block;
-    width: 0.6em; height: 1.15em;
-    background: var(--fg);
-    vertical-align: text-bottom;
-    animation: blink 1s steps(1) infinite;
-  }
-  @keyframes blink { 50% { opacity: 0; } }
-
-  main {
-    text-align: center;
-    display: flex;
-    flex-direction: column;
-    gap: 1.4rem;
+  .brand-name { white-space: nowrap; }
+  #theme-btn {
+    display: inline-flex;
     align-items: center;
+    justify-content: center;
+    gap: .5rem;
+    min-height: 2.75rem;
+    padding-inline: .75rem;
+    border: 1px solid var(--line);
+    border-radius: .25rem;
+    background: var(--bg);
+    color: var(--foreground);
+    cursor: pointer;
+  }
+  #theme-btn[hidden] { display: none; }
+  #theme-btn .icon, .accent { color: var(--accent); }
+  #theme-btn:hover { border-color: var(--accent); }
+
+  main { flex: 1; }
+  .hero { display: flex; flex-direction: column; gap: 2.5rem; }
+  .hero-wrap { padding-block: clamp(3.25rem, 6.7vw, 6rem) clamp(3rem, 5.6vw, 5rem); }
+  .intro { display: flex; flex: 1 1 0%; flex-direction: column; align-items: flex-start; gap: 1.5rem; }
+  .status {
+    display: inline-flex;
+    align-items: center;
+    gap: .65rem;
+    padding: .35rem .65rem;
+    border: 1px solid color-mix(in srgb, var(--amber) 35%, var(--bg));
+    border-radius: .25rem;
+    background: color-mix(in srgb, var(--amber) 6%, var(--bg));
+    color: var(--amber);
+  }
+  .status::before {
+    content: "";
+    width: .4rem;
+    height: .4rem;
+    flex: none;
+    border-radius: 50%;
+    background: currentColor;
   }
   h1 {
-    font-size: clamp(1.15rem, 3.4vw, 1.9rem);
+    font-size: clamp(3.65rem, 8.3vw, 7.5rem);
     font-weight: 700;
-    letter-spacing: 0.08em;
-    text-shadow: 0 0 12px rgba(var(--glow-rgb), 0.5);
+    line-height: .93;
+    letter-spacing: -.08em;
   }
-  .statusline {
-    font-size: clamp(11px, 1.7vw, 14px);
-    color: var(--fg-dim);
-  }
-  .statusline .stat { display: inline-block; white-space: nowrap; }
-  .statusline b { color: var(--amber); font-weight: 700; }
-  .copy {
-    max-width: 62ch;
-    font-size: clamp(12.5px, 1.9vw, 15px);
-    line-height: 1.8;
-    color: var(--fg);
-    opacity: 0.92;
-  }
-  .copy .hl {
-    color: var(--amber);
-    border-bottom: 1px dashed var(--amber);
-  }
-  #quote {
-    width: min(640px, 100%);
-    border: 1px solid var(--border);
-    background: var(--panel);
-    padding: 1.1rem 1.4rem;
-    text-align: left;
-    font-size: clamp(12px, 1.8vw, 14px);
-    line-height: 1.7;
-    transition: opacity 0.4s ease;
-  }
-  #quote.fading { opacity: 0; }
-  #quote .q::before { content: "> "; color: var(--fg-dim); }
-  #quote .a {
-    display: block;
-    margin-top: 0.5rem;
-    color: var(--fg-dim);
-    font-size: 0.85em;
-    text-align: right;
-  }
+  h1 span { display: block; }
+  .intro-copy { max-width: 39ch; color: var(--muted); font-size: clamp(1.0625rem, 2.1vw, 1.25rem); text-wrap: pretty; }
+  .intro-copy strong { color: var(--foreground); font-weight: 600; }
   .cta {
-    display: inline-block;
-    margin-top: 0.2rem;
-    padding: 0.7rem 1.5rem;
-    border: 1px solid var(--fg);
-    color: var(--fg);
-    text-decoration: none;
-    font-size: clamp(12px, 1.8vw, 14px);
-    letter-spacing: 0.05em;
-    transition: all 0.18s ease;
-    box-shadow: 0 0 0 rgba(var(--glow-rgb), 0);
-  }
-  .cta:hover {
-    background: var(--fg);
-    color: var(--bg);
-    box-shadow: 0 0 24px rgba(var(--glow-rgb), 0.55);
-  }
-  #theme-btn {
-    position: fixed;
-    top: 0.9rem; right: 0.9rem;
-    z-index: 4;
-    font-family: inherit;
-    font-size: clamp(10px, 1.5vw, 12px);
-    letter-spacing: 0.04em;
-    color: var(--fg-dim);
-    background: rgba(0, 0, 0, 0.45);
-    border: 1px solid var(--border);
-    padding: 0.4rem 0.7rem;
-    cursor: pointer;
-    transition: color 0.15s ease, border-color 0.15s ease;
-  }
-  #theme-btn:hover { color: var(--fg); border-color: var(--fg); }
-  #theme-btn:focus-visible { outline: 1px dashed var(--fg); outline-offset: 2px; }
-  footer.bar {
-    position: relative;
-    z-index: 2;
-    width: 100%;
-    border-top: 1px solid var(--border);
-    background: rgba(0, 0, 0, 0.6);
-    font-size: clamp(10px, 1.5vw, 12px);
-    color: var(--fg-dim);
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.4rem 1.6rem;
+    display: inline-flex;
+    align-items: center;
     justify-content: center;
-    padding: 0.65rem 1rem;
+    gap: .8rem;
+    min-height: 3.125rem;
+    padding-inline: 1.125rem;
+    border: 1px solid var(--accent);
+    border-radius: .25rem;
+    background: var(--accent);
+    color: var(--bg);
+    font-weight: 700;
+    text-decoration: none;
   }
-  footer.bar .live { color: var(--fg); }
-  footer.bar a { color: var(--fg-dim); text-decoration: none; }
-  footer.bar a:hover { color: var(--fg); text-decoration: underline; }
+  .cta:hover { background: var(--bg); color: var(--accent); }
 
-  @media (prefers-reduced-motion: reduce) {
-    .cursor { animation: none; }
-    #rain { display: none; }
-    .glitch::before, .glitch::after { display: none; }
+  .console {
+    flex: 1 1 0%;
+    min-width: 0;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: .5rem;
+    background: var(--panel);
+    box-shadow: 0 16px 40px color-mix(in srgb, var(--bg) 80%, transparent);
+  }
+  .console-bar, .console-footer { padding: .85rem clamp(.875rem, 2.4vw, 1.5rem); }
+  .console-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: .75rem;
+    border-bottom: 1px solid var(--line);
+    color: var(--muted);
+  }
+  .console-title { display: flex; align-items: center; gap: .75rem; }
+  .console-lights { display: none; align-items: center; gap: .3rem; }
+  .console-lights i { width: .4rem; height: .4rem; border-radius: 50%; background: var(--line); }
+  .console-lights i:first-child { background: var(--accent); }
+  .console-tag { color: var(--accent); }
+  .console-screen {
+    container-type: inline-size;
+    padding: 1.5rem clamp(.875rem, 2.4vw, 1.5rem) 1.25rem;
+    background-image: radial-gradient(var(--line) .65px, transparent .65px);
+    background-size: .875rem .875rem;
+  }
+  .ascii {
+    padding-block: 1rem 1.75rem;
+    color: var(--accent);
+    font: 400 clamp(1px, 3.16cqi, 15px)/1.085 var(--mono);
+    text-shadow: 0 0 1.25rem color-mix(in srgb, var(--accent) 35%, transparent);
+    user-select: none;
+  }
+  .console-log { padding-top: .75rem; border-top: 1px solid var(--line); }
+  .console-command { color: var(--muted); margin-bottom: .55rem; }
+  .console-log dl { display: flex; flex-direction: column; gap: .35rem; }
+  .console-log dl div { display: flex; flex-wrap: wrap; justify-content: space-between; column-gap: .5rem; }
+  .console-log dd { color: var(--accent); }
+  .console-log .pending { color: var(--amber); }
+  .console-footer {
+    display: flex;
+    align-items: center;
+    gap: .55rem;
+    border-top: 1px solid var(--line);
+    background: var(--bg);
+    color: var(--muted);
+  }
+  .cursor { width: .5em; height: 1em; background: var(--accent); }
+
+  .details { display: flex; flex-direction: column; border-block: 1px solid var(--line); }
+  .detail { display: flex; flex: 1 1 0%; flex-direction: column; justify-content: center; gap: .625rem; }
+  .detail-wrap { padding-block: 1.5rem; }
+  .detail-wrap + .detail-wrap { border-top: 1px solid var(--line); }
+  .detail h2 { display: flex; align-items: center; gap: .55rem; color: var(--accent); }
+  .field-note { max-width: 37ch; font-size: 1.125rem; text-wrap: pretty; }
+  .disclosure-copy { color: var(--muted); }
+  .text-link { display: inline-flex; align-items: center; gap: .375rem; color: var(--foreground); font-weight: 600; }
+  .text-link:hover { color: var(--accent); }
+  .site-footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem 1.25rem; color: var(--muted); }
+  .footer-wrap { padding-block: 1.75rem; }
+  .site-footer a:hover { color: var(--accent); }
+
+  @media (min-width: 36rem) {
+    .shell { width: min(100% - 4rem, 72rem); }
+    .console-lights { display: flex; }
+    .details { flex-direction: row; }
+    .detail-wrap { flex: 1 1 0%; }
+    .detail-wrap:first-child { padding-inline-end: 1.5rem; }
+    .detail-wrap + .detail-wrap { padding-inline-start: 1.5rem; border-top: 0; border-left: 1px solid var(--line); }
+  }
+  @media (min-width: 58rem) {
+    .shell { width: min(100% - 6rem, 72rem); }
+    .masthead { min-height: 5.5rem; }
+    .hero { flex-direction: row; align-items: center; gap: clamp(2.25rem, 5.8vw, 5.25rem); }
+    .console-screen { padding-block: 1.75rem 1.5rem; }
+    .ascii { padding-block: 1.375rem 2.125rem; }
+    .details .detail-wrap { padding-block: 1.75rem; }
+    .detail-wrap + .detail-wrap { padding-inline-start: 2rem; }
+  }
+  @media (max-width: 24rem) {
+    .shell { width: min(100% - 2rem, 72rem); }
+    .brand-name { white-space: normal; }
+    .console-tag { display: none; }
+    h1 { font-size: clamp(2.9rem, 15vw, 3.65rem); }
   }
 </style>
 </head>
 <body>
-<canvas id="rain"></canvas>
-<button id="theme-btn" type="button" aria-label="Cycle color theme">[ theme: <span id="theme-name">MATRIX</span> ]</button>
+<header class="masthead shell">
+  <span class="brand mono">
+    <span class="brand-mark" aria-hidden="true">&gt;_</span>
+    <span class="brand-name">REXTOR SECURITY</span>
+  </span>
+  <button id="theme-btn" class="mono" type="button" hidden>
+    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 7v5h-5M4 17v-5h5"/><path d="M6 8a7 7 0 0 1 11.5-2L20 9M4 15l2.5 3A7 7 0 0 0 18 16"/></svg>
+    <span id="theme-name">MATRIX</span>
+  </button>
+</header>
 
-<div class="wrap">
-  <pre class="ascii" aria-label="REXTOR">
+<main class="shell">
+  <div class="hero-wrap">
+    <section class="hero" aria-labelledby="site-title">
+      <div class="intro">
+        <p class="status mono label">Site in development</p>
+        <h1 id="site-title"><span>Rextor</span> <span class="accent">Security.</span></h1>
+        <p class="intro-copy">The firm behind <strong>Rextor Audit</strong>. We’re building a new home for our whitehat security work.</p>
+        <a class="cta" href="https://rextoraudit.com">
+          Visit Rextor Audit
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M8 6h10v10"/></svg>
+        </a>
+      </div>
+
+      <section class="console mono" aria-labelledby="console-title">
+        <div class="console-bar">
+          <div class="console-title">
+            <span class="console-lights" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span id="console-title">rextorsecurity.com</span>
+          </div>
+          <span class="console-tag label">Public</span>
+        </div>
+        <div class="console-screen">
+          <pre class="ascii" aria-hidden="true">
 ██████╗ ███████╗██╗  ██╗████████╗ ██████╗ ██████╗
 ██╔══██╗██╔════╝╚██╗██╔╝╚══██╔══╝██╔═══██╗██╔══██╗
 ██████╔╝█████╗   ╚███╔╝    ██║   ██║   ██║██████╔╝
 ██╔══██╗██╔══╝   ██╔██╗    ██║   ██║   ██║██╔══██╗
 ██║  ██║███████╗██╔╝ ██╗   ██║   ╚██████╔╝██║  ██║
-╚═╝  ╚═╝╚══════╝╚═╝  ╚═╝   ╚═╝    ╚═════╝ ╚═╝  ╚═╝
-  </pre>
+╚═╝  ╚═╝╚══════╝╚═╝  ╚═╝   ╚═╝    ╚═════╝ ╚═╝  ╚═╝</pre>
+          <div class="console-log">
+            <p class="console-command" aria-hidden="true"><span class="accent">$</span> status --public</p>
+            <dl>
+              <div><dt>Landing page</dt><dd>ONLINE</dd></div>
+              <div><dt>Operating mode</dt><dd>WHITEHAT</dd></div>
+              <div><dt>Full site</dt><dd class="pending">IN DEVELOPMENT</dd></div>
+            </dl>
+          </div>
+        </div>
+        <div class="console-footer" aria-hidden="true">
+          <span>guest@rextorsecurity:~$</span><span class="cursor"></span>
+        </div>
+      </section>
+    </section>
+  </div>
 
-  <div id="boot" aria-live="polite"></div>
+  <div class="details">
+    <section class="detail-wrap" aria-labelledby="field-note">
+      <div class="detail">
+        <h2 id="field-note" class="mono label">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 6 6 6-6 6m8 0h6"/></svg>
+          Field note
+        </h2>
+        <blockquote class="field-note">“We break things — so the people who rely on them don’t have to.”</blockquote>
+      </div>
+    </section>
+    <section class="detail-wrap" aria-labelledby="disclosure">
+      <div class="detail">
+        <h2 id="disclosure" class="mono label">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s7-3 7-9V6l-7-3-7 3v7c0 6 7 9 7 9Z"/><path d="m9 12 2 2 4-4"/></svg>
+          Responsible disclosure
+        </h2>
+        <p class="disclosure-copy">Found a vulnerability? <a class="text-link" href="/.well-known/security.txt">Read security.txt <span aria-hidden="true">→</span></a></p>
+      </div>
+    </section>
+  </div>
+</main>
 
-  <main>
-    <h1><span class="glitch" data-text="REXTORSECURITY.COM">REXTORSECURITY.COM</span></h1>
-    <p class="statusline"><span class="stat">status: <b>UNDER ACTIVE DEVELOPMENT</b></span> <span class="stat">· visibility: <b>PUBLIC SOON</b></span></p>
-    <p class="copy">
-      // this surface is being forged by <span class="hl">REXTOR</span> —<br>
-      the firm behind <a href="https://rextoraudit.com" style="color:inherit">rextoraudit.com</a>.<br>
-      whitehat ops only. no exploits were harmed in the making of this domain.
-    </p>
-    <div id="quote"><span class="q" id="q-text"></span><span class="a" id="q-author"></span></div>
-    <a class="cta" href="https://rextoraudit.com">&gt; meanwhile, the machine is already hunting_</a>
-  </main>
-</div>
-
-<footer class="bar">
-  <span>mode: <span class="live">WHITEHAT</span></span>
-  <span>target: <span class="live">REXTORSECURITY.COM</span></span>
-  <span>uptime: <span class="live" id="uptime">00:00:00</span></span>
-  <span>contact: <a href="mailto:rector@rectorspace.com">rector@rectorspace.com</a></span>
+<footer class="footer-wrap shell">
+  <div class="site-footer mono">
+    <span>© Rextor Security</span>
+    <a href="mailto:rector@rectorspace.com">rector@rectorspace.com</a>
+  </div>
 </footer>
 
 <script>
 (function () {
   "use strict";
-  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-  /* ---------- boot sequence ---------- */
-  var bootLines = [
-    { t: "$ ssh guest@rextorsecurity.com", c: "" },
-    { t: "[ OK ] handshake accepted — you are expected", c: "ok" },
-    { t: "[ OK ] mounting /dev/curiosity ....... done", c: "ok" },
-    { t: "[ OK ] loading exploit corpus ........ done", c: "ok" },
-    { t: "[ .. ] deploying payloads ... skipped: whitehat mode", c: "warn" },
-    { t: "[ OK ] access granted. watch this space.", c: "ok" }
-  ];
-  var bootEl = document.getElementById("boot");
-  function typeLine(i) {
-    if (i >= bootLines.length) {
-      bootEl.innerHTML = bootLines.map(function (l) {
-        return '<span class="' + l.c + '">' + l.t.replace(/</g, "&lt;") + "</span>";
-      }).join("<br>") + '<br><span style="color:var(--fg-dim)">guest@rextorsecurity.com:~$ </span><span class="cursor"></span>';
-      return;
-    }
-    var line = bootLines[i];
-    var span = document.createElement("span");
-    span.className = line.c;
-    bootEl.appendChild(span);
-    if (i > 0) bootEl.insertBefore(document.createElement("br"), span);
-    var pos = 0;
-    (function tick() {
-      if (reduced) { span.textContent = line.t; typeLine(i + 1); return; }
-      if (pos <= line.t.length) {
-        span.textContent = line.t.slice(0, pos++);
-        setTimeout(tick, line.c === "" ? 26 : 9);
-      } else { typeLine(i + 1); }
-    })();
-  }
-  typeLine(0);
-
-  /* ---------- rotating whitehat quotes ---------- */
-  var quotes = [
-    { q: "The quieter you become, the more you are able to hear.", a: "— Ram Dass (adopted by hacker culture)" },
-    { q: "Given enough eyeballs, all bugs are shallow.", a: "— Linus's Law, Eric S. Raymond" },
-    { q: "Amateurs hack systems, professionals hack people.", a: "— Bruce Schneier" },
-    { q: "The only truly secure system is one that is powered off, cast in a block of concrete and sealed in a lead-lined room with armed guards.", a: "— Gene Spafford" },
-    { q: "Companies spend millions on firewalls and encryption, and it's money wasted — none of it addresses the weakest link in the security chain.", a: "— Kevin Mitnick" },
-    { q: "Exploits exist because assumptions do.", a: "// rextor/local" },
-    { q: "Never trust input you didn't exploit yourself.", a: "// rextor/local" },
-    { q: "We break things — so the people who rely on them don't have to.", a: "// rextor/local" }
-  ];
-  var qText = document.getElementById("q-text");
-  var qAuthor = document.getElementById("q-author");
-  var quoteBox = document.getElementById("quote");
-  var idx = Math.floor(Math.random() * quotes.length);
-  function showQuote() {
-    qText.textContent = quotes[idx].q;
-    qAuthor.textContent = quotes[idx].a;
-    idx = (idx + 1) % quotes.length;
-  }
-  showQuote();
-  if (!reduced) {
-    setInterval(function () {
-      quoteBox.classList.add("fading");
-      setTimeout(function () { showQuote(); quoteBox.classList.remove("fading"); }, 420);
-    }, 7000);
-  }
-
-  /* ---------- glitch pulses ---------- */
-  var glitchEl = document.querySelector(".glitch");
-  if (!reduced) {
-    (function pulse() {
-      glitchEl.classList.add("on");
-      setTimeout(function () { glitchEl.classList.remove("on"); }, 140);
-      setTimeout(pulse, 3200 + Math.random() * 3600);
-    })();
-  }
-
-  /* ---------- uptime counter ---------- */
-  var upEl = document.getElementById("uptime");
-  var t0 = Date.now();
-  setInterval(function () {
-    var s = Math.floor((Date.now() - t0) / 1000);
-    var pad = function (n) { return String(n).padStart(2, "0"); };
-    upEl.textContent = pad(Math.floor(s / 3600)) + ":" + pad(Math.floor(s / 60) % 60) + ":" + pad(s % 60);
-  }, 1000);
-
   /* ---------- theme engine: daily rotation + toggle ---------- */
   /* Alternates are Omarchy community themes: https://omarchy.org/themes/ */
   var THEMES = ["matrix", "gruvbox", "tokyo-night", "dracula"];
   var THEME_LABEL = { "matrix": "MATRIX", "gruvbox": "GRUVBOX", "tokyo-night": "TOKYO NIGHT", "dracula": "DRACULA" };
-  var rainGlyph = "#00ff41", rainFade = "rgba(5, 8, 7, 0.12)";
-  function refreshRainColors() {
-    var cs = getComputedStyle(document.documentElement);
-    rainGlyph = cs.getPropertyValue("--fg").trim() || rainGlyph;
-    rainFade = "rgba(" + (cs.getPropertyValue("--bg-rgb").trim() || "5,8,7") + ", 0.12)";
-    var meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute("content", cs.getPropertyValue("--bg").trim());
-  }
+  var themeButton = document.getElementById("theme-btn");
+  var themeName = document.getElementById("theme-name");
+  var themeColor = document.querySelector('meta[name="theme-color"]');
   function todayKey() { return Math.floor(Date.now() / 86400000); }
   function storedTheme() {
     try {
@@ -396,48 +351,21 @@
     try { localStorage.setItem("rs-theme", JSON.stringify({ t: t, d: todayKey() })); } catch (e) {}
   }
   var qsTheme = new URLSearchParams(location.search).get("theme");
-  var currentTheme = (qsTheme && THEMES.indexOf(qsTheme) >= 0) ? qsTheme
-    : (storedTheme() || THEMES[todayKey() % THEMES.length]);
-  var themeNameEl = document.getElementById("theme-name");
-  function applyTheme(t, save) {
-    document.documentElement.setAttribute("data-theme", t);
-    themeNameEl.textContent = THEME_LABEL[t];
-    refreshRainColors();
-    if (save) persistTheme(t);
+  var currentTheme = THEMES.indexOf(qsTheme) >= 0 ? qsTheme : (storedTheme() || THEMES[todayKey() % THEMES.length]);
+  function applyTheme(t) {
+    currentTheme = t;
+    document.documentElement.dataset.theme = t;
+    themeName.textContent = THEME_LABEL[t];
+    themeButton.setAttribute("aria-label", THEME_LABEL[t] + " theme, switch color theme");
+    themeColor.content = getComputedStyle(document.documentElement).getPropertyValue("--bg").trim();
   }
-  applyTheme(currentTheme, false);
-  document.getElementById("theme-btn").addEventListener("click", function () {
-    var i = (THEMES.indexOf(document.documentElement.getAttribute("data-theme")) + 1) % THEMES.length;
-    applyTheme(THEMES[i], true);
+  applyTheme(currentTheme);
+  themeButton.hidden = false;
+  themeButton.addEventListener("click", function () {
+    var nextTheme = THEMES[(THEMES.indexOf(currentTheme) + 1) % THEMES.length];
+    applyTheme(nextTheme);
+    persistTheme(nextTheme);
   });
-
-  /* ---------- matrix rain (subtle) ---------- */
-  var canvas = document.getElementById("rain");
-  if (!reduced && canvas.getContext) {
-    var ctx = canvas.getContext("2d");
-    var chars = "01ｱｲｳｴｵｶｷｸｹｺｻｼｽｾｿﾀﾁﾂﾃﾄﾅﾆﾇﾈﾉ$#@%&*+=<>".split("");
-    var drops = [];
-    function size() {
-      canvas.width = window.innerWidth;
-      canvas.height = window.innerHeight;
-      var cols = Math.floor(canvas.width / 16);
-      drops.length = cols;
-      for (var i = 0; i < cols; i++) drops[i] = Math.floor(Math.random() * canvas.height / 16);
-    }
-    size();
-    window.addEventListener("resize", size);
-    setInterval(function () {
-      ctx.fillStyle = rainFade;
-      ctx.fillRect(0, 0, canvas.width, canvas.height);
-      ctx.fillStyle = rainGlyph;
-      ctx.font = "13px JetBrains Mono, monospace";
-      for (var i = 0; i < drops.length; i++) {
-        ctx.fillText(chars[Math.floor(Math.random() * chars.length)], i * 16, drops[i] * 16);
-        if (drops[i] * 16 > canvas.height && Math.random() > 0.975) drops[i] = 0;
-        drops[i]++;
-      }
-    }, 66);
-  }
 })();
 </script>
 </body>
